@@ -18,7 +18,7 @@ jobs:
       - uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: ${{ github.repository_owner }}
-          games: "pacman,breakout,galaga,puzzle-bobble,bomberman,minesweeper"
+          games: "pacman,breakout,minesweeper"
 
       - uses: Platane/snk@v3
         with:
@@ -26,6 +26,16 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
             dist/github-contribution-grid-snake.svg
+
+      - uses: Sur1ive/contribution-fx@0c7303e3949901701337755cacef30ba2674130b # v1.3.1
+        with:
+          outputs: |
+            dist/fx2-dark.svg?theme=fx2&mode=dark
+            dist/fx2.svg?theme=fx2
+            dist/circuit-dark.svg?theme=circuit&mode=dark
+            dist/circuit.svg?theme=circuit
+            dist/sort-dark.svg?theme=sort&mode=dark
+            dist/sort.svg?theme=sort
 
       - run: curl -fsSL -o dist/streak-stats.svg "https://streak-stats.demolab.com?user=${{ github.repository_owner }}&theme=tokyonight&hide_border=true&border_radius=10&exclude_days=Sun%2CSat&starting_year=2012"
 
